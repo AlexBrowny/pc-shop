@@ -630,3 +630,16 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *
 }
 
 .pg-note { grid-column: 1 / -1; margin: 4px 0 0; text-align: center; }
+
+/* Карточка сборки в «герое»: компактнее, чтобы не закрывать 3D-сцену */
+.build-card { padding: 10px 12px; width: min(300px, 74%); }
+.build-card .bc-head { margin-bottom: 6px; }
+.build-card .bc-parts { gap: 5px; margin-bottom: 6px; }
+.build-card .bc-parts li { grid-template-columns: 26px 1fr auto; gap: 8px; font-size: 11px; }
+.build-card .bc-parts img { width: 26px; height: 20px; }
+.build-card .bc-total { padding-top: 6px; }
+
+/* Карточка «3D-конструктор»: снимок настоящей 3D-сцены, края растворяются в фон карточки */
+.b-3d .b-art { right: 0; top: 0; bottom: auto; width: 68%; height: 100%; object-fit: contain; object-position: 60% 50%; filter: none; animation: none;
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 56% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 72% 78% at 56% 50%, #000 55%, transparent 100%); }
+.hero-fallback { -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 50%, transparent 100%); }

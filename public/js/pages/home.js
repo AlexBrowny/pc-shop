@@ -70,7 +70,7 @@ export const homePage = {
         </div>
         <div class="hero-viewport">
           <div class="floor" aria-hidden="true"></div>
-          <img class="hero-fallback" src="${heroPreset?.image ?? '/img/products/corsair-4000d-airflow.svg'}" alt="">
+          <img class="hero-fallback" src="/assets/bento-3d.jpg" alt="">
           <div id="hero-3d" class="hero-3d"></div>
           <span class="drag-hint">${icons.rotate} ${t('home2.drag')}</span>
           ${heroBuild(heroPreset)}
@@ -92,7 +92,7 @@ export const homePage = {
       <div class="section-head reveal"><h2>${t('bento.title')}</h2><p class="muted">${t('bento.sub')}</p></div>
       <div class="bento">
         <article class="bento-card b-3d spot reveal">
-          <img class="b-art" src="/img/products/corsair-4000d-airflow.svg" alt="" loading="lazy">
+          <img class="b-art" src="/assets/bento-3d.jpg" alt="" loading="lazy" width="1400" height="900">
           <div class="b-text"><h3>${t('bento.b3d_t')}</h3><p>${t('bento.b3d_d')}</p></div>
         </article>
         <article class="bento-card b-compat spot reveal">
@@ -134,7 +134,7 @@ export const homePage = {
     try {
       const mod = await import('../viewer/viewer.js');
       if (token !== state.token) return;
-      const viewer = mod.createViewer();
+      const viewer = mod.createViewer({ shiftY: 0.17 });
       if (!viewer) return;
       viewer.setTheme(document.documentElement.dataset.theme);
       viewer.setAutoRotate(true);

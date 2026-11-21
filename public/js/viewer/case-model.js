@@ -120,6 +120,31 @@ export function buildCase(dims, product, {
   glass.renderOrder = 5;
   group.add(glass);
 
+  // Блик на стекле: диагональные полосы света, как на настоящем закалённом стекле
+  const sheenCanvas = document.createElement('canvas');
+  sheenCanvas.width = 256;
+  sheenCanvas.height = 256;
+  const sctx = sheenCanvas.getContext('2d');
+  const sg = sctx.createLinearGradient(0, 256, 256, 0);
+  sg.addColorStop(0, 'rgba(255,255,255,0)');
+  sg.addColorStop(0.4, 'rgba(255,255,255,0)');
+  sg.addColorStop(0.43, 'rgba(255,255,255,0.5)');
+  sg.addColorStop(0.45, 'rgba(255,255,255,0)');
+  sg.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+  sg.addColorStop(0.51, 'rgba(255,255,255,0)');
+  sg.addColorStop(1, 'rgba(255,255,255,0)');
+  sctx.fillStyle = sg;
+  sctx.fillRect(0, 0, 256, 256);
+  const sheen = new THREE.Mesh(
+    new THREE.PlaneGeometry(L - 2, H - 2),
+    new THREE.MeshBasicMaterial({
+      map: new THREE.CanvasTexture(sheenCanvas), transparent: true, opacity: light ? 0.08 : 0.1, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    }),
+  );
+  sheen.position.z = 0.16;
+  sheen.renderOrder = 6;
+  glass.add(sheen);
+
   // ── Задняя панель: слоты расширения, окно I/O, вентилятор выдува
   const slotX = -L / 2 + 0.95;
   const slotTop = H / 2 - (dims.itx ? 15 : 17);
@@ -182,10 +207,13 @@ export function buildCase(dims, product, {
   spill.position.set(L / 2 - 8, 2, 10);
   const spill2 = new THREE.PointLight(accent, 100, 50, 2);
   spill2.position.set(-L / 2 + 14, -H / 4, 9);
-  lights.push(spill, spill2);
-  group.add(spill, spill2);
+  // Белый заполняющий свет внутри: без него тёмные детали на тёмной стенке не читаются
+  const interior = new THREE.PointLight('#dbe6ff', 60, 80, 2);
+  interior.position.set(-L * 0.1, H * 0.12, W / 2 - 4);
+  lights.push(spill, spill2, interior);
+  group.add(spill, spill2, interior);
 
   return {
-    group, glass, fans, lights, shroudTop: -H / 2 + PANEL + shroudH,
+    group, glass, fans, lights, accent, interior, shroudTop: -H / 2 + PANEL + shroudH,
   };
 }

@@ -41,6 +41,23 @@
       const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) });
       return res.status;
     };
+    /** Снимок живой 3D-сцены (герой сайта) → public/assets/<name> для карточки «3D-конструктор». */
+    window.sceneShot = async (presetKey, name, w = 1400, h = 900, az = null) => {
+      const presets = (await (await fetch('/api/presets')).json()).data;
+      const preset = presets.find((p) => p.key === presetKey) ?? presets[0];
+      const ev = await (await fetch('/api/builder/evaluate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ selection: preset.ids, resolution: '1080p' }) })).json();
+      const mod = await import('/js/viewer/viewer.js');
+      const viewer = mod.createViewer();
+      viewer.setTheme('dark');
+      viewer.el.style.cssText = 'position:fixed;left:0;top:0;width:700px;height:450px;opacity:0;pointer-events:none';
+      document.body.append(viewer.el);
+      await viewer.update(ev.data.parts);
+      await new Promise((r) => setTimeout(r, 1500));
+      const dataUrl = viewer.snapshot(w, h);
+      viewer.dispose();
+      const res = await fetch('/studio/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, dataUrl }) });
+      return { ok: res.ok, kb: Math.round(dataUrl.length * 0.75 / 1024) };
+    };
     window.studioReady = true;
   </script>
 </body>

@@ -15,7 +15,7 @@ export const PRESETS = [
     resolution: '1440p',
     parts: {
       cpu: 'amd-ryzen-5-7600', motherboard: 'msi-mag-b650-tomahawk-wifi', ram: 'corsair-vengeance-32gb-2x16gb-ddr5-6000',
-      gpu: 'nvidia-geforce-rtx-4070-super-12gb', storage: ['samsung-990-pro-1tb'], psu: 'corsair-rm750e', case: 'corsair-4000d-airflow', cooler: 'thermalright-peerless-assassin-120-se',
+      gpu: 'nvidia-geforce-rtx-4070-super-12gb', storage: ['samsung-990-pro-1tb'], psu: 'corsair-rm750e', case: 'nzxt-h5-flow', cooler: 'thermalright-peerless-assassin-120-se',
     },
   },
   {

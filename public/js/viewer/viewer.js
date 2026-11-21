@@ -14,9 +14,56 @@ import { clearLeds, tickLeds } from './materials.js';
 
 const LABEL_GAP = 4;
 const THEME_LOOK = {
-  dark: { envIntensity: 0.75, light: 1.9, hemi: 0.55, shadow: 0.6, bloom: 0.55, bg: ['#1c202b', '#090a0e'], grid: 0.16 },
-  light: { envIntensity: 0.85, light: 2.4, hemi: 0.7, shadow: 0.25, bloom: 0.32, bg: ['#f3f5f9', '#c9cfdb'], grid: 0.1 },
+  dark: {
+    envIntensity: 0.85, light: 1.6, hemi: 0.3, shadow: 0.55, bloom: 0.65, bg: ['#10131b', '#050608'], grid: '#8aa0c8', gridOpacity: 0.22, rim: 1.2, interior: 150,
+  },
+  light: {
+    envIntensity: 0.85, light: 2.4, hemi: 0.7, shadow: 0.25, bloom: 0.28, bg: ['#f3f5f9', '#c9cfdb'], grid: '#7e8aa6', gridOpacity: 0.16, rim: 0.4, interior: 40,
+  },
 };
+
+/** Свет подсветки: у «серых» брендов (Lian Li, be quiet!) берём насыщенный синий, иначе пол светится серым. */
+function glowColor(hex) {
+  const c = new THREE.Color(hex);
+  const hsl = { h: 0, s: 0, l: 0 };
+  c.getHSL(hsl);
+  return hsl.s < 0.3 ? '#4d8dff' : hex;
+}
+
+/** Сетка пола: тонкие линии, плавно исчезающие к краям (как «пол сцены» в BuildCores). */
+function floorTexture(color) {
+  const c = document.createElement('canvas');
+  c.width = 1024;
+  c.height = 1024;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 1024, 1024);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  const cells = 32;
+  for (let i = 0; i <= cells; i += 1) {
+    const p = (i / cells) * 1024;
+    ctx.globalAlpha = i % 4 === 0 ? 1 : 0.55;
+    ctx.beginPath();
+    ctx.moveTo(p, 0);
+    ctx.lineTo(p, 1024);
+    ctx.moveTo(0, p);
+    ctx.lineTo(1024, p);
+    ctx.stroke();
+  }
+  // радиальное затухание
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'destination-in';
+  const g = ctx.createRadialGradient(512, 512, 60, 512, 512, 512);
+  g.addColorStop(0, 'rgba(0,0,0,1)');
+  g.addColorStop(0.55, 'rgba(0,0,0,0.55)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 1024, 1024);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
 
 /** Фон сцены: радиальный градиент в цвет темы (холст непрозрачный, чтобы постобработка не портила альфу). */
 function backgroundTexture([inner, outer]) {
@@ -34,7 +81,8 @@ function backgroundTexture([inner, outer]) {
   return tex;
 }
 
-export function createViewer() {
+/** options.shiftY — сдвиг сцены вверх (доля высоты): в «герое» нижнюю часть кадра закрывает карточка со сборкой. */
+export function createViewer(options = {}) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
@@ -78,13 +126,43 @@ export function createViewer() {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  const grid = new THREE.GridHelper(320, 64, '#ff7a2f', '#ff7a2f');
-  grid.material.transparent = true;
-  grid.material.opacity = 0.14;
-  grid.material.depthWrite = false;
+  const grid = new THREE.Mesh(
+    new THREE.PlaneGeometry(380, 380),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.2, depthWrite: false, toneMapped: false }),
+  );
+  grid.rotation.x = -Math.PI / 2;
   scene.add(grid);
 
-  const persp = new THREE.PerspectiveCamera(28, 1, 1, 900);
+  // Цветная «лужа» света под корпусом: подсветка RGB отражается от пола
+  const poolTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(255,255,255,0.9)');
+    g.addColorStop(0.5, 'rgba(255,255,255,0.25)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
+  })();
+  const pool = new THREE.Mesh(
+    new THREE.PlaneGeometry(130, 130),
+    new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.3, blending: THREE.AdditiveBlending }),
+  );
+  pool.rotation.x = -Math.PI / 2;
+  pool.scale.set(1.35, 0.75, 1);
+  scene.add(pool);
+
+  // Контровые цветные источники — отделяют тёмный корпус от тёмного фона
+  const rimL = new THREE.DirectionalLight('#6c8dff', 1.0);
+  rimL.position.set(-70, 25, -30);
+  const rimR = new THREE.DirectionalLight('#ff6aa8', 0.8);
+  rimR.position.set(70, 20, -35);
+  scene.add(rimL, rimR);
+
+  const persp = new THREE.PerspectiveCamera(24, 1, 1, 900);
   const ortho = new THREE.OrthographicCamera(-50, 50, 50, -50, 1, 800);
   let camera = persp;
   let controls = null;
@@ -93,13 +171,13 @@ export function createViewer() {
   const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
   const composer = new EffectComposer(renderer, target);
   const renderPass = new RenderPass(scene, camera);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.5, 0.5, 1.25);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.5, 0.45, 2.1);
   composer.addPass(renderPass);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
   const state = {
-    mode: '3d', glass: true, autoRotate: false, theme: 'dark', fitKey: '', dims: caseDims(null),
+    interiorLevel: 70, accent: '#ff7a2f', mode: '3d', glass: true, autoRotate: false, theme: 'dark', fitKey: '', dims: caseDims(null),
     group: null, glassMesh: null, userMoved: false, spinners: [], items: [], buildToken: 0, labelText: (key) => key, parts: null,
   };
   let size = { w: 1, h: 1 };
@@ -129,8 +207,8 @@ export function createViewer() {
     // 3D: перспектива спереди-сбоку
     const tanHalf = Math.tan((persp.fov * Math.PI) / 360);
     const aspect0 = size.w / size.h;
-    const dist = Math.max(H / (2 * tanHalf), (L * 1.25) / (2 * tanHalf * aspect0)) * 1.3;
-    persp.position.set(Math.sin(0.52) * dist, dist * 0.22, Math.cos(0.52) * dist);
+    const dist = Math.max(H / (2 * tanHalf), (L * 1.25) / (2 * tanHalf * aspect0)) * 1.38;
+    persp.position.set(Math.sin(0.4) * dist, dist * 0.1, Math.cos(0.4) * dist);
     persp.lookAt(0, 0, 0);
     // 2D: ортогональный вид сбоку
     const aspect = aspect0;
@@ -141,6 +219,7 @@ export function createViewer() {
     ortho.updateProjectionMatrix();
     ground.position.y = -state.dims.H / 2 - 1.2;
     grid.position.y = ground.position.y + 0.02;
+    pool.position.y = ground.position.y + 0.04;
     makeControls();
   }
 
@@ -149,6 +228,7 @@ export function createViewer() {
     camera = is3d ? persp : ortho;
     renderPass.camera = camera;
     grid.visible = is3d;
+    pool.visible = is3d;
     if (state.glassMesh) state.glassMesh.visible = is3d && state.glass;
     ground.visible = is3d;
     fill.intensity = is3d ? 0.5 : 2.4;
@@ -165,7 +245,14 @@ export function createViewer() {
     hemi.intensity = look.hemi;
     ground.material.opacity = look.shadow;
     bloom.strength = look.bloom;
-    grid.material.opacity = look.grid;
+    grid.material.map?.dispose();
+    grid.material.map = floorTexture(look.grid);
+    grid.material.opacity = look.gridOpacity;
+    grid.material.needsUpdate = true;
+    rimL.intensity = look.rim;
+    rimR.intensity = look.rim * 0.8;
+    state.interiorLevel = look.interior;
+    pool.material.opacity = state.theme === 'dark' ? 0.3 : 0.1;
     scene.background?.dispose();
     scene.background = backgroundTexture(look.bg);
   }
@@ -178,6 +265,7 @@ export function createViewer() {
     renderer.setSize(w, h);
     composer.setSize(w, h);
     persp.aspect = w / h;
+    if (options.shiftY) persp.setViewOffset(w, h, 0, h * options.shiftY, w, h);
     persp.updateProjectionMatrix();
     const half = ortho.top;
     ortho.left = -half * (w / h);
@@ -284,6 +372,9 @@ export function createViewer() {
     if (state.group) { scene.remove(state.group); disposeTree(state.group); }
     state.group = group;
     state.glassMesh = built.glass;
+    state.accent = built.accent ?? '#ff7a2f';
+    if (built.interior) built.interior.intensity = state.interiorLevel;
+    pool.material.color.set(glowColor(state.accent));
     state.items = items;
     state.spinners = [];
     group.traverse((o) => { if (o.userData.spin) state.spinners.push(o); });
@@ -314,6 +405,26 @@ export function createViewer() {
     state.userMoved = true;
   }
 
+  /** Один кадр заданного размера как JPEG (dataURL): для статичных картинок сайта. Размер экрана после съёмки восстанавливается. */
+  function snapshot(width = 1400, height = 900, quality = 0.92) {
+    const prevRatio = renderer.getPixelRatio();
+    renderer.setPixelRatio(1);
+    renderer.setSize(width, height, false);
+    composer.setSize(width, height);
+    persp.aspect = width / height;
+    if (options.shiftY) persp.clearViewOffset();
+    persp.updateProjectionMatrix();
+    size = { w: width, h: height };
+    frame();
+    controls?.update();
+    tickLeds(2);
+    composer.render();
+    const url = renderer.domElement.toDataURL('image/jpeg', quality);
+    renderer.setPixelRatio(prevRatio);
+    size = { w: 1, h: 1 }; // следующий resize() вернёт реальный размер
+    return url;
+  }
+
   function dispose() {
     disposed = true;
     controls?.dispose();
@@ -327,6 +438,7 @@ export function createViewer() {
   return {
     el,
     update,
+    snapshot,
     zoomBy,
     dispose,
     setMode(mode) { state.mode = mode === '2d' ? '2d' : '3d'; applyMode(); },

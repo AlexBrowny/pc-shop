@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config } from './config.js';
@@ -37,6 +38,21 @@ export function createApp() {
     res.setHeader('Referrer-Policy', 'same-origin');
     next();
   });
+  // Студия рендеров товаров (только для разработки: запуск с STUDIO=1)
+  if (process.env.STUDIO === '1') {
+    app.get('/studio', (_req, res) => res.sendFile(path.join(config.root, 'scripts', 'studio.html')));
+    // сохранение снимка сцены в public/assets (только локально, для статичных картинок сайта)
+    app.post('/studio/save', express.json({ limit: '12mb' }), (req, res) => {
+      const name = String(req.body?.name ?? '');
+      const m = /^data:image\/jpeg;base64,(.+)$/.exec(String(req.body?.dataUrl ?? ''));
+      if (!/^[a-z0-9-]{1,40}\.jpg$/.test(name) || !m) return res.status(400).json({ success: false });
+      const dir = path.join(config.publicDir, 'assets');
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, name), Buffer.from(m[1], 'base64'));
+      return res.json({ success: true });
+    });
+  }
+
   // вебхук Stripe читает сырое тело (проверка подписи), поэтому он стоит до JSON-парсера
   app.post('/api/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }), stripeWebhook);
   app.use(express.json({ limit: '100kb' }));
@@ -64,9 +80,6 @@ export function createApp() {
   };
   app.get(['/admin', '/admin/'], adminHeaders, (_req, res) => res.sendFile(path.join(adminUiDir, 'index.html')));
   app.use('/admin', adminHeaders, express.static(adminUiDir, { index: false }));
-
-  // Студия рендеров товаров (только для разработки: запуск с STUDIO=1)
-  if (process.env.STUDIO === '1') app.get('/studio', (_req, res) => res.sendFile(path.join(config.root, 'scripts', 'studio.html')));
 
   // Картинки товаров и игр лежат в Neon Object Storage (бакет media) и отдаются отсюда
   app.use('/img', mediaRouter);

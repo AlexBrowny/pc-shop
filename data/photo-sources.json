@@ -1,0 +1,392 @@
+{
+ "1": {
+  "name": "Intel Core i3-12100F",
+  "image_url": "https://m.media-amazon.com/images/I/51h+4XuLsSL._AC_.jpg",
+  "page_url": "https://www.amazon.com/Intel-i3-12100F-processor-Smart-Cache/dp/B09MDGKQLY"
+ },
+ "2": {
+  "name": "Intel Core i5-12400F",
+  "image_url": "https://pccircle.com/wp-content/uploads/2022/06/12400f-1600x1600-1.jpg",
+  "page_url": "https://pccircle.com/product/intel-core-i5-12400f-twelve-generation-cpu-6-total-cores-bx8071512400f/"
+ },
+ "3": {
+  "name": "Intel Core i5-13400F",
+  "image_url": "https://tpucdn.com/cpu-specs/images/chips/2995-front.jpg",
+  "page_url": "https://www.techpowerup.com/cpu-specs/core-i5-13400f.c2995"
+ },
+ "4": {
+  "name": "Intel Core i5-14600K",
+  "image_url": "https://www.primeabgb.com/wp-content/uploads/2026/09/Intel-Core-i5-14600K-3.5-GHz-14-Core-LGA-1700-Processor-BX8071514600K-20231025-070657.jpg",
+  "page_url": "https://www.cheapestinindia.com/price-history/intel-core-i5-processor-14600k-24m-cache-up-to-530-ghz--6ae30d85e82fc6be321aff81"
+ },
+ "5": {
+  "name": "Intel Core i7-14700K",
+  "image_url": "https://tpucdn.com/cpu-specs/images/chips/3268-front.jpg",
+  "page_url": "https://www.techpowerup.com/cpu-specs/core-i7-14700k.c3268"
+ },
+ "6": {
+  "name": "Intel Core i9-14900K",
+  "image_url": "https://barakacomputer.net/wp-content/uploads/2023/12/23-057-UNIV-K-N13840.png",
+  "page_url": "https://barakacomputer.net/product/intel-i9-14900k/"
+ },
+ "7": {
+  "name": "Intel Core Ultra 7 265K",
+  "image_url": "https://gamingpc.co.il/uploads/img_cache/8eeaf11c17dedb42a84b550d85b75ca9.jpg",
+  "page_url": "https://gamingpc.co.il/product.php?id=96554"
+ },
+ "8": {
+  "name": "AMD Ryzen 5 5600",
+  "image_url": "https://brain-images-ssl.cdn.dixons.com/9/3/10237839/u_10237839.jpg",
+  "page_url": "https://www.currys.ie/ieen/computing-accessories/components-upgrades/processors/amd-ryzen-5-5600-processor-10237839-pdt.html"
+ },
+ "9": {
+  "name": "AMD Ryzen 7 5800X3D",
+  "image_url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-5800x3d.jpg",
+  "page_url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x3d.html"
+ },
+ "10": {
+  "name": "AMD Ryzen 5 7600",
+  "image_url": "https://m.media-amazon.com/images/I/61RDXIvWNML._AC_.jpg",
+  "page_url": "https://www.amazon.co.uk/AMD-RyzenTM-7600-Processor-12-thread/dp/B0BMQJWBDM"
+ },
+ "11": {
+  "name": "AMD Ryzen 5 9600X",
+  "image_url": "https://tpucdn.com/cpu-specs/images/chips/3652-front.jpg",
+  "page_url": "https://www.techpowerup.com/cpu-specs/ryzen-5-9600x.c3652"
+ },
+ "12": {
+  "name": "AMD Ryzen 7 7800X3D",
+  "image_url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-7-7800x3d.jpg",
+  "page_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+ },
+ "13": {
+  "name": "AMD Ryzen 7 9800X3D",
+  "image_url": "https://cdn.shopify.com/s/files/1/0722/0989/1568/files/100-100001084WOF_wr_01b.jpg?v=1784414240",
+  "page_url": "https://www.pricecheck.co.za/offers/257984777/AMD+Ryzen+7+9800X3D+Processor"
+ },
+ "14": {
+  "name": "AMD Ryzen 9 7950X3D",
+  "image_url": "https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-9-7900x3d.jpg",
+  "page_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html"
+ },
+ "15": {
+  "name": "AMD Ryzen 9 9950X",
+  "image_url": "https://xiaomiplanet.sk/wp-content/uploads/2026/11/ryzen-9-9950x-procesor.jpg",
+  "page_url": "https://xiaomiplanet.sk/amd-ryzen-9-9950x/"
+ },
+ "16": {
+  "name": "ASRock H610M-HDV/M.2",
+  "image_url": "https://product.hstatic.net/200000889805/product/mainboard-asrock-h610m-hdv-m-2-la2ja_8cc760c68ada4ce2b6996b10fd9aca85_master.jpg",
+  "page_url": "https://maihoang.com.vn/products/mainboard-asrock-h610m-hdvm2"
+ },
+ "17": {
+  "name": "MSI PRO B660M-A DDR4",
+  "image_url": "https://asset.msi.com/resize/image/global/product/product_1641286682988d0292648cde7a59850c1f730b2ad5.png62405b38c58fe0f07fcef2367d8a9ba1/1024.png",
+  "page_url": "https://latam.msi.com/Motherboard/PRO-B660M-A-DDR4"
+ },
+ "18": {
+  "name": "MSI MAG B760 Tomahawk WiFi",
+  "image_url": "https://m.media-amazon.com/images/I/91FpyhVsHLL._AC_SL1500_.jpg",
+  "page_url": "https://www.amazon.com/MSI-B760-Tomahawk-WiFi-DDR4/dp/B0BP94WCFL"
+ },
+ "19": {
+  "name": "ASUS ROG STRIX Z790-A Gaming WiFi",
+  "image_url": "https://dlcdnwebimgs.asus.com/files/media/148160E0-2D0E-444D-8A18-D4F680CA1643/v1/img/kv/ROG-Strix-Z790-A-Gaming.png",
+  "page_url": "https://rog.asus.com/mn/motherboards/rog-strix/rog-strix-z790-a-gaming-wifi-model/"
+ },
+ "20": {
+  "name": "MSI MAG Z890 Tomahawk WiFi",
+  "image_url": "https://storage-asset.msi.com/global/picture/image/feature/mb/z890/MAG-z890-tomahawk-wifi/hero/msi-z870-tomahake-hero-exclusive-new.png",
+  "page_url": "https://my.msi.com/Motherboard/MAG-Z890-TOMAHAWK-WIFI"
+ },
+ "21": {
+  "name": "Gigabyte B550 AORUS Elite V2",
+  "image_url": "https://static.gigabyte.com/StaticFile/Image/Global/a14fc0c31eb5a18102751a742088e69d/Product/34840",
+  "page_url": "https://www.aorus.com/fr-fr/motherboards/B550-AORUS-ELITE-V2-rev-14/Support"
+ },
+ "22": {
+  "name": "ASUS TUF Gaming B550-Plus WiFi II",
+  "image_url": "https://images.elit.com.ar/p/20026/i/Bc4hb_l.webp",
+  "page_url": "https://gmtechguard.com/producto/motherboard-asus-tuf-gaming-b550-plus-wifi-ii-am4/"
+ },
+ "23": {
+  "name": "Gigabyte A620M S2H",
+  "image_url": "https://static.gigabyte.com/StaticFile/Image/Global/0d0a5400bccd38f99e136e63fbf73855/Product/45484/Png",
+  "page_url": "https://www.gigabyte.com/gr/Motherboard/A620M-S2H-rev-20"
+ },
+ "24": {
+  "name": "MSI MAG B650 Tomahawk WiFi",
+  "image_url": "https://m.media-amazon.com/images/I/41Wt+beG5uL._SL500_.jpg",
+  "page_url": "https://www.enthusiastreview.com/gear/msi-mag-b650-tomahawk-wifi/"
+ },
+ "25": {
+  "name": "ASUS ROG STRIX B650E-I Gaming WiFi",
+  "image_url": "https://dlcdnwebimgs.asus.com/files/media/42CF69C2-D16A-449F-A113-E7AB3C57AEE7/v1/img/spec/connectivity.png",
+  "page_url": "https://rog.asus.com/in/motherboards/rog-strix/rog-strix-b650e-e-gaming-wifi-model/"
+ },
+ "26": {
+  "name": "ASUS ROG STRIX X870E-E Gaming WiFi",
+  "image_url": "https://plecom.imgix.net/iit-490053-689228.png?fit=fill&fill=solid&fill-color=00ffffff&bg-remove-semi-transparency=false&auto=format&w=1000&h=1000",
+  "page_url": "https://www.ple.com.au/products/689228/ex-demo-asus-rog-strix-x870e-e-gaming-wifi-am5-atx-desktop-motherboard"
+ },
+ "27": {
+  "name": "Kingston FURY Beast 16GB (2x8GB) DDR4-3200",
+  "image_url": "https://cdn-s3.pttavm.com/pimages/592/147/802/f4755a20-da0f-448b-bfda-a0ff59845157.webp",
+  "page_url": "https://www.pttavm.com/kingston-fury-beast-kf432c16bb-16-16-gb-ddr4-3200-mhz-cl16-ram-p-1478026218"
+ },
+ "28": {
+  "name": "Corsair Vengeance LPX 32GB (2x16GB) DDR4-3600",
+  "image_url": "https://assets.vinhpici.vn/ram-corsair-vengeance-lpx-32gb-2x16gb-ddr4-3600mhz-cmk32gx4m2d3600c18/1080.webp",
+  "page_url": "https://vinhpici.vn/san-pham/ram-corsair-vengeance-lpx-32gb-2x16gb-ddr4-3600mhz-cmk32gx4m2d3600c18"
+ },
+ "29": {
+  "name": "Kingston FURY Beast 16GB  DDR5-5600",
+  "image_url": "https://images.elit.com.ar/p/19213/i/k1Vpm_l.webp",
+  "page_url": "https://smartparts.com.ar/product/memoria-pc-fury-ddr5-16gb-5600-beast-neg-rgb-16gbi/"
+ },
+ "30": {
+  "name": "Corsair Vengeance 32GB  DDR5-6000",
+  "image_url": "https://assets.corsair.com/image/upload/c_pad,q_85,h_1920,w_1920,f_auto/products/Memory/vengeance-rgb-ddr5-blk-config/Gallery/2up/VENGEANCE_RGB_DDR5_BLK_01.webp",
+  "page_url": "https://www.corsair.com/uk/en/p/memory/cmh32gx5m2b6000c30/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mts-cl30-memory-kit-black-cmh32gx5m2b6000c30"
+ },
+ "31": {
+  "name": "G.Skill Trident Z5 RGB 32GB  DDR5-6400",
+  "image_url": "https://laptopworld.vn/media/product/27751_ram_gskill_trident_z5_rgb_silver_ddr5_64gb__2x32gb__ddr5_6400mhz__2_.jpg",
+  "page_url": "https://laptopworld.vn/ram-gskill-trident-z5-rgb-silver-ddr5-64gb-2x32gb-ddr5-6400mhz-f5-6400j3239g32gx2-tz5rs"
+ },
+ "32": {
+  "name": "G.Skill Trident Z5 RGB 64GB  DDR5-6000",
+  "image_url": "https://microless.com/cdn/products/661f9ece4c457aa56b680c9423ffe9bf-hi.jpg",
+  "page_url": "https://uae.microless.com/product/g-skill-trident-z5-rgb-series-64gb-2-x-32gb-ddr5-dual-channel-desktop-memory-kit-6000-mt-s-memory-speed-cl30-cas-latency-1-40-v-intel-xmp-3-0-288-pin-white-f5-6000j3040g32gx2-tz5rw/"
+ },
+ "33": {
+  "name": "NVIDIA GeForce GTX 1650 4GB",
+  "image_url": "https://m.media-amazon.com/images/I/71nbo-oKvUL._AC_SL1500_.jpg",
+  "page_url": "https://www.amazon.ca/MSI-GTX-1650-Ventus-OCV3/dp/B0CK9SRJWW"
+ },
+ "34": {
+  "name": "NVIDIA GeForce RTX 3060 12GB",
+  "image_url": "https://store.micro.bd/media/startech/gigabyte-geforce-rtx-3060-oc-12gb-graphics-card/02-9e68b642.jpg",
+  "page_url": "https://store.micro.bd/products/gigabyte-geforce-rtx-3060-oc-12gb-graphics-card"
+ },
+ "35": {
+  "name": "NVIDIA GeForce RTX 4060 8GB",
+  "image_url": "https://m.media-amazon.com/images/I/8196MD83TwL._AC_.jpg",
+  "page_url": "https://www.amazon.com/GIGABYTE-NVIDIA-GeForce-Eagle-Graphics/dp/B0C8ZRMDC3"
+ },
+ "36": {
+  "name": "NVIDIA GeForce RTX 4060 Ti 8GB",
+  "image_url": "https://m.media-amazon.com/images/I/71U826jfF1L._AC_.jpg",
+  "page_url": "https://www.amazon.com/MSI-GeForce-RTX-4060-Architecture/dp/B0C5BBWWJP"
+ },
+ "37": {
+  "name": "NVIDIA GeForce RTX 4070 SUPER 12GB",
+  "image_url": "https://m.media-amazon.com/images/I/71LmcE5KJ+L._AC_.jpg",
+  "page_url": "https://www.amazon.com/NVIDIA-GeForce-GDDR6X-Graphics-Titanium/dp/B0CT8LQZ47"
+ },
+ "38": {
+  "name": "NVIDIA GeForce RTX 4070 Ti SUPER 16GB",
+  "image_url": "https://m.media-amazon.com/images/I/71cB5mqb-dL._AC_.jpg",
+  "page_url": "https://www.amazon.ca/MSI-Gaming-Expert-Graphics-256-Bit/dp/B0CZ2JR1JL"
+ },
+ "39": {
+  "name": "NVIDIA GeForce RTX 4080 SUPER 16GB",
+  "image_url": "https://m.media-amazon.com/images/I/715V9bTWg8L._AC_.jpg",
+  "page_url": "https://www.amazon.com/Gigabyte-GeForce-SUPER-GAMING-Graphics/dp/B0CQTP6J3Z"
+ },
+ "40": {
+  "name": "NVIDIA GeForce RTX 4090 24GB",
+  "image_url": "https://static.gigabyte.com/StaticFile/Image/Global/352d456a94117a06e7e29f22ade08f5c/ProductRemoveBg/32030",
+  "page_url": "https://www.aorus.com/graphics-cards/GV-N4090GAMING-OC-24GD-rev-10-11/support/faq"
+ },
+ "41": {
+  "name": "NVIDIA GeForce RTX 5070 12GB",
+  "image_url": "https://m.media-amazon.com/images/I/718suf-wttL._AC_.jpg",
+  "page_url": "https://www.amazon.com/Gigabyte-GeForce-5070-Eagle-Graphics/dp/B0DTGP4M7J"
+ },
+ "42": {
+  "name": "NVIDIA GeForce RTX 5080 16GB",
+  "image_url": "https://m.media-amazon.com/images/I/71oJQa+PgAL._AC_.jpg",
+  "page_url": "https://www.amazon.com/Gigabyte-GeForce-5080-Gaming-Graphics/dp/B0DSQ1RCZV"
+ },
+ "43": {
+  "name": "NVIDIA GeForce RTX 5090 32GB",
+  "image_url": "https://m.media-amazon.com/images/I/71r1ZwH9BYL._AC_.jpg",
+  "page_url": "https://www.amazon.com/PNY-GeForce-Overclocked-Graphics-3-5-Slot/dp/B0DTJF8YT4"
+ },
+ "44": {
+  "name": "AMD Radeon RX 6600 8GB",
+  "image_url": "https://m.media-amazon.com/images/I/81-+puZC5iL._AC_SL1500_.jpg",
+  "page_url": "https://www.amazon.com/ASUS-RadeonTM-DisplayPort-Axial-tech-Technology/dp/B0CB73NWNR"
+ },
+ "45": {
+  "name": "AMD Radeon RX 7600 8GB",
+  "image_url": "https://m.media-amazon.com/images/I/81QItJufypL._AC_.jpg",
+  "page_url": "https://www.amazon.com/ASUS-Radeon-Graphics-DisplayPort-DUAL-RX7600-O8G-EVO/dp/B0DKPGQT97"
+ },
+ "46": {
+  "name": "AMD Radeon RX 7800 XT 16GB",
+  "image_url": "https://m.media-amazon.com/images/I/81diCFiMtDL._AC_.jpg",
+  "page_url": "https://www.amazon.co.uk/Sapphire-Pulse-RadeonTM-Gaming-GDDR6/dp/B0CGM19NMS"
+ },
+ "47": {
+  "name": "AMD Radeon RX 7900 XTX 24GB",
+  "image_url": "https://m.media-amazon.com/images/I/81il2WdPPJL._AC_.jpg",
+  "page_url": "https://www.amazon.com/ASRock-RX7900XTX-PG-24GO-Graphics/dp/B0BTPK5J68"
+ },
+ "48": {
+  "name": "AMD Radeon RX 9070 XT 16GB",
+  "image_url": "https://www.cclonline.com/images/avante/RX-97TSWF3B9-01.png?width=1600&height=1600",
+  "page_url": "https://www.maxmybuild.com/uk/graphics-cards/radeon-rx-9070-xt"
+ },
+ "49": {
+  "name": "Intel Arc B580 12GB",
+  "image_url": "https://m.media-amazon.com/images/I/61bZMb7+EXL._AC_.jpg",
+  "page_url": "https://www.hotstock.io/us/p/intel-arc-b580-12gb-limited-edition-graphics-card"
+ },
+ "50": {
+  "name": "Kingston NV2 500GB",
+  "image_url": "https://philong.com.vn/media/product/28633-ssd-kingston-500gb-nv2-1.jpg",
+  "page_url": "https://philong.com.vn/ssd-kingston-500gb-nv2-m.2-2280-nvme-pcie-gen-4.0-x-4-snv2s500g.html"
+ },
+ "51": {
+  "name": "Kingston NV2 1TB",
+  "image_url": "https://5.imimg.com/data5/SELLER/Default/2024/11/467187648/RJ/GV/YH/158782178/1tb-kingston-nv2-ssd-1000x1000.png",
+  "page_url": "https://www.indiamart.com/proddetail/1tb-kingston-nv2-ssd-2855311138373.html"
+ },
+ "52": {
+  "name": "WD Blue SN580 1TB",
+  "image_url": "https://ecommerce.datablitz.com.ph/cdn/shop/files/wd-blue-sn580-nvme-ssd-1tb-flat.png.wdthumb.1280.1280_1024x.jpg?v=1707896606",
+  "page_url": "https://ecommerce.datablitz.com.ph/products/wd-blue-sn580-1tb-m-2-2280-nvme-ssd-wds100t3b0e-00chf0"
+ },
+ "53": {
+  "name": "Samsung 990 PRO 1TB",
+  "image_url": "https://xtreme.bg/i/13/13929_2/mz-v9p1t0bw-ssd-samsung-990-pro-1tb-m2.webp",
+  "page_url": "https://xtreme.bg/product/13929/ssd-samsung-990-pro-1tb-m2-type-2280-mz-v9p1t0bw%2C%20MZ-V9P1T0BW"
+ },
+ "54": {
+  "name": "WD Black SN850X 2TB",
+  "image_url": "https://www.easterneye.biz/media-library/wd-black-sn850x-gaming-ssd.jpg?id=68614098&width=980",
+  "page_url": "https://www.easterneye.biz/most-wanted-gaming-products-uk-christmas-2026/"
+ },
+ "55": {
+  "name": "Crucial MX500 1TB",
+  "image_url": "https://mla-s1-p.mlstatic.com/820605-MLA40818456746_022020-F.jpg",
+  "page_url": "https://ofertagamer.com.ar/productos/disco-solido-ssd-sata-25-crucial-mx500-1tb-560mbs-116059.html"
+ },
+ "56": {
+  "name": "Seagate BarraCuda 2TB",
+  "image_url": "https://tecnogaming.com/wp-content/uploads/2017/06/Seagate-Barracuda-2TB-TG-04.jpg",
+  "page_url": "https://climateaustralia.org/seagate-barracuda-ssd-2tb-st2000dm005-2tb-sata600-5400/"
+ },
+ "57": {
+  "name": "Seagate BarraCuda 4TB",
+  "image_url": "https://acf.geeknetic.es/cpi/imgp/products/7896/7896-seagate-desktop-barracuda-4tb-3-5-recertified-disco-duro-1716249846.png",
+  "page_url": "https://www.geeknetic.es/comparador-precios/seagate-desktop-barracuda-4tb-3-5-recertified-disco-duro/comprar/"
+ },
+ "58": {
+  "name": "Deepcool PK550D 550W",
+  "image_url": "https://image.citycenter.jo/cache/catalog/0112022/750dd4-1200x1200.jpg",
+  "page_url": "https://citycenter.jo/deepcool-pk550d-550w-80-plus-bronze-certified-power-supply-for-gaming-pc-black"
+ },
+ "59": {
+  "name": "Cooler Master MWE Bronze 650 V2",
+  "image_url": "https://www.jib.co.th/img_master/product/original/20250730162248_78839_287_1.jpg",
+  "page_url": "https://www.jib.co.th/web/product/readProduct/78839/185/POWER-SUPPLY--อุปกรณ์จ่ายไฟ--COOLER-MASTER-MWE-650-BRONZE---V2-230V---650W-80-PLUS-BRONZE-BLACK-ATX--MPE-6501-ACABW-BTH-"
+ },
+ "60": {
+  "name": "be quiet! Pure Power 12 M 650W",
+  "image_url": "https://cdn.mos.cms.futurecdn.net/Uu4CWH5j9AK2KUeR3Y66jD-970-80.jpg",
+  "page_url": "https://www.tomshardware.com/pc-components/power-supplies/be-quiet-pure-power-12-m-650w-power-supply-review"
+ },
+ "61": {
+  "name": "Corsair RM750e",
+  "image_url": "https://c1.neweggimages.com/productimage/nb1280/17-139-339-06.png",
+  "page_url": "https://www.newegg.com/corsair-rmx-series-atx-3-1-compatible-750-w-cybenetics-gold-power-supply-black-rm750e/p/N82E16817139339"
+ },
+ "62": {
+  "name": "MSI MAG A850GL PCIE5",
+  "image_url": "https://asset.msi.com/resize/image/global/product/product_1688640881ab817ac1105b164c449c87c3fedb512d.png62405b38c58fe0f07fcef2367d8a9ba1/1024.png",
+  "page_url": "https://ca.msi.com/Power-Supply/MAG-A850GL-PCIE5/Gallery"
+ },
+ "63": {
+  "name": "Seasonic FOCUS GX-1000",
+  "image_url": "https://m.media-amazon.com/images/I/81KjBZRpIpL.jpg",
+  "page_url": "https://manuals.plus/asin/B0DLFKRJDC"
+ },
+ "64": {
+  "name": "Corsair HX1200i",
+  "image_url": "https://assets.corsair.com/image/upload/f_auto,q_auto/v1705968684/products/Power-Supply-Units/base-hxi-2023-config/Content/hx1200i/hx1200i_panel02_image.png",
+  "page_url": "https://www.corsair.com/us/en/p/psu/cp-9020281-na/hx1200i-fully-modular-ultra-low-noise-platinum-atx-1200-watt-pc-power-supply-cp-9020281-na"
+ },
+ "65": {
+  "name": "Corsair SF750 Platinum",
+  "image_url": "https://i5.walmartimages.com/seo/CORSAIR-SF750-CP-9020186-NA-750-W-SFX-80-PLUS-PLATINUM-Certified-Full-Modular-Power-Supply_516a44a0-e460-435a-b6f7-53cffa53a333.45f2c4ef60e7f0a3c3c09e3e84298de3.jpeg",
+  "page_url": "https://www.walmart.com/ip/CORSAIR-SF750-CP-9020186-NA-750-W-SFX-80-PLUS-PLATINUM-Certified-Full-Modular-Power-Supply/197046151"
+ },
+ "66": {
+  "name": "NZXT H5 Flow",
+  "image_url": "https://www.techpowerup.com/img/vYo8RiAxVLfzcfSj.jpg",
+  "page_url": "https://www.techpowerup.com/forums/threads/nzxt-unveils-reimagined-h5-flow-mid-tower-atx-case.325748/"
+ },
+ "67": {
+  "name": "Lian Li LANCOOL 216",
+  "image_url": "https://barakacomputer.net/wp-content/uploads/2023/12/216.webp.png",
+  "page_url": "https://qarenly.com/en/abcshop-eg/lian-li-lancool-216-rgb-black-mid-tower-6129"
+ },
+ "68": {
+  "name": "Corsair 4000D Airflow",
+  "image_url": "https://imgcache.dealmoon.com/thumbimg.dealmoon.com/us2611/dealmoon/984/8cd/2a3/d000d2a59ded98e950d812fx829x1100x118.jpeg_480_0_3_894f.jpeg",
+  "page_url": "https://www.dealmoon.com/en/69-corsair-4000d-rs-modular-high-airflow-mid-tower-pc-case-3x-rs-fans/6304764.html"
+ },
+ "69": {
+  "name": "Fractal Design North",
+  "image_url": "https://static1.xdaimages.com/wordpress/wp-content/uploads/2023/04/fractal-design-north-case-product.png",
+  "page_url": "https://www.xda-developers.com/fractal-design-north-review/"
+ },
+ "70": {
+  "name": "Hyte Y60",
+  "image_url": "https://tinhocanhphat.vn/media/sanpham/vo-case-hyte-y60-black-kem-san-cap-riser-pcie-4-0-cs-hyte-y6-vcpc024531-1.jpg",
+  "page_url": "https://tinhocanhphat.vn/case-hyte"
+ },
+ "71": {
+  "name": "Montech Air 903 Max",
+  "image_url": "https://m.media-amazon.com/images/I/91U5KxXJDgL._AC_.jpg",
+  "page_url": "https://www.amazon.com/Montech-AIR-903-MAX-Pre-installed/dp/B0C98RRPXL"
+ },
+ "72": {
+  "name": "Cooler Master NR200P",
+  "image_url": "https://files.coolermaster.com/og-image/nr200p-v2-1200x630.jpg",
+  "page_url": "https://legacy.coolermaster.com/en-us/products/masterbox-nr200p-v2/"
+ },
+ "73": {
+  "name": "Deepcool AK400",
+  "image_url": "https://cdn.deepcool.com/public/ProductFile/DEEPCOOL/Cooling/CPUAirCoolers/AK400_ZERO_DARK/Overview/01_01.png?fm=webp&q=60",
+  "page_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-ZERO-DARK-Performance-CPU-Cooler-1851-1700-AM5/2022/16140.shtml"
+ },
+ "74": {
+  "name": "Thermalright Peerless Assassin 120 SE",
+  "image_url": "https://m.media-amazon.com/images/I/71sEMx7F+TL._SL1500_.jpg",
+  "page_url": "https://www.u-buy.com.au/product/JT5ZG9PMM-thermalright-peerless-assassin-120-se-argb-cpu-air-cooler-6-heat-pipes-cpu-cooler-dual-120mm-tl-c12c-s-pwm-fan-aluminium-heatsink-cover-aghp"
+ },
+ "75": {
+  "name": "Noctua NH-D15 G2",
+  "image_url": "https://i0.wp.com/www.pcmrace.com/wp-content/uploads/2026/11/01_frente_NH-D15_G2_chromax_black.jpg?ssl=1",
+  "page_url": "https://www.pcmrace.com/2026/11/17/noctua-nh-d15-g2-chromax-black-review/"
+ },
+ "76": {
+  "name": "Arctic Liquid Freezer III 240",
+  "image_url": "https://m.media-amazon.com/images/I/71YmfKozesL.jpg",
+  "page_url": "https://www.nellisauction.com/p/ARCTIC-Liquid-Freezer-III-Pro-240-240-mm-AIO-CPU-Cooler-Water/108492445"
+ },
+ "77": {
+  "name": "Corsair Nautilus 240 RS",
+  "image_url": "https://c1.neweggimages.com/productimage/nb1280/35-181-477-04.png",
+  "page_url": "https://www.newegg.com/corsair-aio-nautilus-series-radiator-size-276-mm-intel-lga-1851-1700-amd-am5-am4/p/N82E16835181477"
+ },
+ "78": {
+  "name": "Arctic Liquid Freezer III 360",
+  "image_url": "https://www.arctic.de/media/9d/a3/db/1707473053/Liquid_Freezer_III_360_ARGB_Black_Rainbow_G01.png",
+  "page_url": "https://www.arctic.de/en/Liquid-Freezer-III-360-A-RGB-Black/ACFRE00144A"
+ }
+}
