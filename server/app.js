@@ -57,6 +57,16 @@ export function createApp() {
   app.post('/api/stripe/webhook', express.raw({ type: 'application/json', limit: '1mb' }), stripeWebhook);
   app.use(express.json({ limit: '100kb' }));
 
+  // Публичные данные каталога меняются редко: CDN хостинга держит ответ 30 с (и ещё 5 минут отдаёт устаревший, пока обновляет),
+  // поэтому страница каталога не запускает серверную функцию на каждого посетителя. Остальное (аккаунты, заказы, админка) не кэшируется.
+  const PUBLIC_CATALOG = /^\/(products|categories|brands|filters|games|presets)(\/|$)/;
+  app.use('/api', (req, res, next) => {
+    if (req.method === 'GET' && PUBLIC_CATALOG.test(req.path) && !/\/reviews$/.test(req.path)) {
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=300');
+    }
+    next();
+  });
+
   app.use('/api/admin', (_req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
     next();

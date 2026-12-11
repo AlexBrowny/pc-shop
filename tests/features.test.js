@@ -345,3 +345,17 @@ test('база игр расширена: 50 игр с корректными д
   assert.equal(n, GAMES.length);
   await query('SELECT 1');
 });
+
+// ───────── Кэширование на CDN ─────────
+test('публичные данные каталога кэшируются на CDN, личные и изменяющие запросы — нет', async () => {
+  const cc = async (path) => (await fetch(`${base}${path}`)).headers.get('cache-control') ?? '';
+  for (const path of ['/api/products?category=cpu', '/api/categories', '/api/filters?category=cpu', '/api/games', '/api/presets', '/api/brands']) {
+    assert.match(await cc(path), /s-maxage=30/, path);
+  }
+  assert.doesNotMatch(await cc(`/api/products/${product.slug}/reviews`), /s-maxage/, 'отзывы зависят от вошедшего пользователя');
+  assert.match(await cc('/api/account/me'), /no-store/);
+  assert.doesNotMatch(await cc('/api/config'), /s-maxage/);
+
+  const img = (await (await fetch(`${base}/api/products?category=cpu`)).json()).data[0].image;
+  assert.match(await cc(img), /s-maxage=/, 'картинки тоже кэшируются на CDN');
+});

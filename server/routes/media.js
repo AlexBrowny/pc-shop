@@ -36,7 +36,8 @@ mediaRouter.get(/^\/(.+)$/, async (req, res, next) => {
     res.setHeader('ETag', file.etag);
     res.setHeader('Content-Type', file.contentType);
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Cache-Control', IMMUTABLE_RE.test(key) ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
+    // s-maxage — кэш CDN хостинга: картинка один раз проходит через функцию, дальше её отдаёт CDN
+    res.setHeader('Cache-Control', IMMUTABLE_RE.test(key) ? 'public, max-age=31536000, s-maxage=31536000, immutable' : 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400');
     // SVG открывается как картинка, но на случай прямого перехода запрещаем в нём любые скрипты
     if (key.endsWith('.svg')) res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
     if (req.headers['if-none-match'] === file.etag) return res.status(304).end();

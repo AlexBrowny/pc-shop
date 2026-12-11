@@ -16,7 +16,9 @@
     "seed:reset": "node server/seed.js --reset",
     "images": "node scripts/gen-images.js",
     "telegram:chat-id": "node scripts/telegram-chat-id.js",
-    "test": "node --test \"tests/*.test.js\""
+    "test": "node --test \"tests/*.test.js\"",
+    "vendor": "node scripts/vendor.js",
+    "vercel-build": "node scripts/vendor.js && node scripts/build.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1164.0",
